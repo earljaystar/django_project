@@ -1,0 +1,250 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{% static 'image/logo.png' %}" type="image/png">
+    <title>JLC Online Banking System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background: url('{% static "image/home_bg.jpg" %}') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100%;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 10px;
+        }
+
+        .logo {
+            max-width: 150px;
+            display: block;
+            margin: 0 auto 0px;
+        }
+
+        .btn-login {
+            position: fixed;  /* Changed to fixed positioning */
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .features i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0d6efd;
+        }
+        .content-section {
+            padding: 100px 0;
+            position: relative;
+        }
+        .hidden-section {
+            display: none;
+        }
+
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 0;
+            min-width: 180px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .dropdown-menu .dropdown-item {
+            color: #fff;
+            padding: 10px 20px;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .dropdown-menu .dropdown-item:hover,
+        .dropdown-menu .dropdown-item:focus {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 1rem 0;
+            position: relative;
+            z-index: 1;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+
+    <!-- Login Button - Now sticky -->
+    <div class="btn-login">
+        <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle" type="button" id="loginDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="loginDropdown">
+                <li><a class="dropdown-item" href="/admin/login/?next=/admin/">Admin Login</a></li>
+                <li><a class="dropdown-item" href="{% url 'login' %}">Customer Login</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Rest of your HTML remains exactly the same -->
+    <!-- Main Content -->
+    <div class="container hero-content">
+        <div class="row">
+            <div class="col-md-8 mx-auto text-center">
+                <!-- Centered Logo -->
+               <img src="{% static 'image/logo.png' %}" alt="JLC Logo" class="logo">
+                <h1 class="display-3 fw-bold mb-2">Welcome to JLC Online Banking System</h1>
+                <p class="lead mb-5">Secure. Reliable. Innovative banking solutions for the modern world.</p>
+
+                <div class="row features mt-5">
+                    <div class="col-md-4">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Security</h3>
+                        <p>Bank-level encryption and fraud protection</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-heart"></i>
+                        <h3>Customer Care</h3>
+                        <p>We prioritize your needs with friendly and responsive service.</p>
+                    </div>
+
+                   <div class="col-md-4">
+                       <i class="fas fa-bolt"></i>
+                       <h3>Fast</h3>
+                       <p>Instant transactions & approvals</p>
+                   </div>
+                </div>
+
+                <div id="actionButtons" class="mt-5">
+                    <button onclick="showSection('contact')" class="btn btn-outline-light btn-lg mx-2">Contact Us</button>
+                    <button onclick="showSection('about')" class="btn btn-primary btn-lg mx-2">Learn More</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Us Section -->
+    <div id="contact" class="content-section hidden-section bg-dark bg-opacity-75">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h2 class="mb-4">Contact Us</h2>
+                    <form class="mt-4">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                        <button onclick="hideSection('contact')" class="btn btn-outline-light ms-2">Close</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learn More Section -->
+    <div id="about" class="content-section hidden-section bg-primary bg-opacity-75">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto text-center">
+                     <img src="{% static 'image/logo.png' %}" alt="JLC Logo" class="logo">
+                    <h2 class="mb-4">About JLC Online Banking</h2>
+                    <div class="row mt-5">
+                        <div class="col-md-6 mb-4">
+                            <div class="card bg-dark bg-opacity-50 h-100">
+                                <div class="card-body">
+                                    <i class="fas fa-lock fa-3x mb-3"></i>
+                                    <h3>Security First</h3>
+                                    <p>We use industry-leading encryption and multi-factor authentication to protect your accounts.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card bg-dark bg-opacity-50 h-100">
+                                <div class="card-body">
+                                    <i class="fas fa-clock fa-3x mb-3"></i>
+                                    <h3>24/7 Access</h3>
+                                    <p>Bank whenever you want with our mobile app and online banking platform.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="hideSection('about')" class="btn btn-outline-light mt-4">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-white py-3">
+        <small>Copyright © 2025 MCS Department, DWU. All Rights Reserved.</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden-section');
+            });
+
+            const buttons = document.getElementById('actionButtons');
+            if (buttons) {
+                buttons.style.display = 'none';
+            }
+
+            const section = document.getElementById(sectionId);
+            section.classList.remove('hidden-section');
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.classList.add('hidden-section');
+
+            const buttons = document.getElementById('actionButtons');
+            if (buttons) {
+                buttons.style.display = 'block';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('DOMContentLoaded', (event) => {
+            if (window.location.hash) {
+                const sectionId = window.location.hash.substring(1);
+                if (sectionId === 'contact' || sectionId === 'about') {
+                    showSection(sectionId);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

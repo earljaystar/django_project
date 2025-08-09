@@ -1,0 +1,50 @@
+/* Match layout width and padding */
+.login #container {
+    width: 400px; /* or match user login width */
+    background-color: rgba(0, 51, 102, 0.9); /* blue transparent */
+    border-radius: 15px;
+    padding: 60px 30px;
+    margin: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* Inputs should be like user login (solid white background) */
+.login .form-row input {
+    background: #fff !important;
+    color: #333 !important;
+    border: none !important;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+/* Submit button match */
+.login .submit-row input {
+    background-color: #007bff !important;
+    color: white;
+    padding: 10px 0;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Header text styling */
+.login h1, .login h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+    margin: 15px 0;
+    text-align: center;
+}
+
+/* Center logo */
+.login #container img {
+    display: block;
+    margin: 0 auto 10px;
+    width: 80px; /* Adjust as needed */
+}

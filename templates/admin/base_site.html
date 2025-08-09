@@ -1,0 +1,62 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+<style>
+    body {
+        background: url('{% static "image/admin2.jpg" %}') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    #header {
+        background-color: rgba(0, 0, 0, 0.7);
+        border: none;
+        position: sticky; /* Make header sticky */
+        top: 0;            /* Stick to the top */
+        z-index: 1000;     /* Ensure it's above other elements */
+    }
+
+    .branding {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .branding img {
+        height: 40px;
+        vertical-align: middle;
+    }
+
+    .branding span {
+        color: white;
+        font-size: 1.2em;
+        font-weight: bold;
+        vertical-align: middle;
+    }
+
+    /* Add this for the copyright footer */
+    #footer {
+        text-align: center;
+        padding: 10px;
+        color: #ffffff;
+        background-color: rgba(0, 0, 0, 0.7);
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        font-size: 0.8em;
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div class="branding">
+    <img src="{% static 'image/logo.png' %}" alt="Logo">
+    <span>JLC Online Banking Admin</span>
+</div>
+{% endblock %}
+
+{% block footer %}
+<div id="footer">
+    © 2025 MCS Department, DWU. All Rights Reserved.
+</div>
+{% endblock %}

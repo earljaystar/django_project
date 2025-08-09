@@ -1,0 +1,39 @@
+{% extends "admin/login.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+<style>
+    body.login {
+        background: url('{% static "image/login.jpg" %}') no-repeat center center fixed;
+        background-size: cover;
+        overflow: hidden;
+    }
+
+    /* Add these styles to properly center the footer */
+    #footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        padding: 10px 0;
+        color: white;
+        background-color: rgba(0, 0, 0, 0.7);
+        font-size: 0.8em;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    /* Ensure the login box doesn't overlap with footer */
+    .login #container {
+        padding-bottom: 50px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{{ block.super }}
+
+{% endblock %}

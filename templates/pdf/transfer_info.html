@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction Receipt - {{ transaction.transaction_id }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h1 { color: #2c3e50; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .info-table th, .info-table td { border: 1px solid #ddd; padding: 8px; }
+        .info-table th { background-color: #f2f2f2; text-align: left; width: 30%; }
+        .footer { margin-top: 30px; font-size: 0.8em; text-align: center; }
+        .signature { margin-top: 50px; border-top: 1px solid #000; width: 200px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{{ request.build_absolute_uri }}static/image/logo.png" alt="Logo" style="height: 80px;">
+          <h2 style="margin: 0; color: #2c3e50;">JLC Online Banking</h2>
+        <h1>Transaction Receipt</h1>
+        <p>Generated on: {{ date|date:"F j, Y H:i" }}</p>
+    </div>
+
+    <table class="info-table">
+        <tr>
+            <th>Transaction ID</th>
+            <td>{{ transaction.transaction_id }}</td>
+        </tr>
+        <tr>
+            <th>Transaction Type</th>
+            <td>{{ transaction.get_transaction_type_display }}</td>
+        </tr>
+        <tr>
+            <th>Date & Time</th>
+            <td>{{ transaction.timestamp|date:"F j, Y H:i" }}</td>
+        </tr>
+        <tr>
+            <th>From Account</th>
+            <td>{{ transaction.from_account.account_number }} ({{ transaction.from_account.get_account_type_display }})</td>
+        </tr>
+        <tr>
+            <th>To Account</th>
+            <td>
+                {% if transaction.to_account %}
+                    {{ transaction.to_account.account_number }} ({{ transaction.to_account.get_account_type_display }})
+                {% else %}
+                    {{ transaction.third_party_account }}
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <th>Amount</th>
+            <td>K{{ transaction.amount }}</td>
+        </tr>
+        <tr>
+            <th>Description</th>
+            <td>{{ transaction.description|default:"-" }}</td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        <p>This is an official receipt for your records</p>
+        <p>JLC Online Banking System - Transaction ID: {{ transaction.transaction_id }}</p>
+    </div>
+</body>
+</html>

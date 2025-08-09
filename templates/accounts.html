@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Your Accounts</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="{% url 'dashboard' %}" class="btn btn-sm btn-outline-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Account Summary</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Account Number</th>
+                                <th>Type</th>
+                                <th>Balance</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for account in accounts %}
+                            <tr>
+                                <td>{{ account.account_number }}</td>
+                                <td>{{ account.get_account_type_display }}</td>
+                                <td>K{{ account.balance }}</td>
+                                <td>{{ account.created_at|date:"M d, Y" }}</td>
+                                <td>
+                                    <a href="{% url 'account_detail' account.id %}" class="btn btn-sm btn-primary me-1">Details</a>
+                                    <a href="{% url 'transfer' %}?from_account={{ account.id }}" class="btn btn-sm btn-success">Transfer</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center">No accounts found</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'transfer' %}" class="btn btn-primary me-2">
+                    <i class="fas fa-exchange-alt me-1"></i> Make a Transfer
+                </a>
+                <a href="{% url 'third_party_transfer' %}" class="btn btn-secondary me-2">
+                    <i class="fas fa-external-link-alt me-1"></i> Third Party Transfer
+                </a>
+                <a href="{% url 'customer_info_pdf' %}" class="btn btn-info">
+                    <i class="fas fa-file-pdf me-1"></i> Export Statements
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

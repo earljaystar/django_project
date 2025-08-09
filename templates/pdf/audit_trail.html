@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Audit Trail - {{ user.username }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h1 { color: #2c3e50; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .info-table { width: 100%; border-collapse: collapse; }
+        .info-table th, .info-table td { border: 1px solid #ddd; padding: 8px; }
+        .info-table th { background-color: #f2f2f2; text-align: left; }
+        .footer { margin-top: 30px; font-size: 0.8em; text-align: right; }
+    </style>
+</head>
+<body>
+    <div class="header">
+ <img src="{{ request.build_absolute_uri }}static/image/logo.png" alt="Logo" style="height: 80px;">
+    <h2 style="margin: 0; color: #2c3e50;">JLC Online Banking</h2>
+    <h1>User Activity Audit Trail</h1>
+    <p>Generated on: {{ date|date:"F j, Y H:i" }}</p>
+</div>
+
+
+    <h2>User Information</h2>
+    <table class="info-table">
+        <tr>
+            <th>Username</th>
+            <td>{{ user.username }}</td>
+        </tr>
+        <tr>
+            <th>Full Name</th>
+            <td>{{ user.get_full_name }}</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>{{ user.email }}</td>
+        </tr>
+        <tr>
+            <th>Report Period</th>
+            <td>All activities up to {{ date|date:"F j, Y H:i" }}</td>
+        </tr>
+    </table>
+
+    <h2>Activity Log</h2>
+    <table class="info-table">
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Action</th>
+                <th>Description</th>
+                <th>IP Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for audit in audits %}
+            <tr>
+                <td>{{ audit.timestamp|date:"M d, Y H:i" }}</td>
+                <td>{{ audit.get_action_display }}</td>
+                <td>{{ audit.description }}</td>
+                <td>{{ audit.ip_address }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No activity records found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p>JLC Online Banking System - Confidential Audit Report</p>
+    </div>
+</body>
+</html>

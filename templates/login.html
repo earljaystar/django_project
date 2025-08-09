@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block auth_content %}
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background: url("{% static 'image/login.jpg' %}") no-repeat center center fixed;
+        background-size: cover;
+        overflow: hidden; /* Prevent scrolling */
+    }
+
+    .login-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5); /* dark overlay */
+    }
+
+    .login-container {
+         background-color: rgba(0, 51, 102, 0.9); /* blue transparent */
+        color: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    .login-logo {
+        display: block;
+        margin: 0 auto 20px;
+        max-width: 120px;
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-container text-center">
+        <!-- Centered Logo -->
+        <img src="{% static 'image/logo.png' %}" alt="JLC Logo" class="login-logo">
+
+        <h2 class="mb-4">JLC Online Banking Login</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="mb-3 text-start">
+                {{ form.username.errors }}
+                {{ form.username }}
+            </div>
+            <div class="mb-3 text-start">
+                {{ form.password.errors }}
+                {{ form.password }}
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
